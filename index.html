@@ -3,47 +3,244 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>คอร์สเรียนออนไลน์ของฉัน</title>
+    <title>CYBER_ACADEMY // ระบบคอร์สเรียนออนไลน์</title>
     <style>
-        body { font-family: sans-serif; background-color: #f4f4f9; padding: 20px; color: #333; }
-        .container { max-width: 800px; margin: 0 auto; }
-        .course-card { 
-            background: white; 
-            padding: 20px; 
-            border-radius: 8px; 
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
-            margin-bottom: 20px;
+        /* นำเข้าฟอนต์สไตล์ Cyberpunk และฟอนต์ภาษาไทย */
+        @import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&family=Share+Tech+Mono&display=swap');
+
+        :root {
+            --neon-cyan: #00f3ff;
+            --neon-magenta: #ff00ff;
+            --neon-red: #ff073a;
+            --dark-bg: #0b0c10;
+            --glass-bg: rgba(16, 20, 30, 0.6);
+            --glass-border: rgba(0, 243, 255, 0.2);
         }
-        .course-title { margin-top: 0; color: #0056b3; }
+
+        body { 
+            font-family: 'Prompt', sans-serif; 
+            background-color: var(--dark-bg);
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            margin: 0; 
+            padding: 40px 20px; 
+            color: #e0e6ed; 
+            min-height: 100vh;
+        }
+
+        .container { max-width: 900px; margin: 0 auto; }
+
+        .header-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-top: 3px solid var(--neon-cyan);
+            border-bottom: 3px solid var(--neon-magenta);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.1);
+        }
+
+        h1 { 
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--neon-cyan); 
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+        }
+
+        .subtitle {
+            color: var(--neon-magenta);
+            font-size: 0.9rem;
+            margin-top: 5px;
+            letter-spacing: 1px;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        /* --- ส่วนที่เพิ่มเข้ามาใหม่: CSS สำหรับช่องค้นหา --- */
+        .search-container {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 600px;
+            padding: 15px 20px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--neon-cyan);
+            border-radius: 8px;
+            color: var(--neon-cyan);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s ease;
+            box-shadow: inset 0 0 10px rgba(0, 243, 255, 0.1);
+        }
+
+        .search-input:focus {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3), inset 0 0 10px rgba(0, 243, 255, 0.2);
+            border-color: var(--neon-magenta);
+        }
+
+        .search-input::placeholder {
+            color: rgba(0, 243, 255, 0.4);
+        }
+        /* ------------------------------------------- */
+
+        .course-list { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px; 
+        }
+
+        .course-item { 
+            background: var(--glass-bg); 
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 25px; 
+            border-radius: 12px; 
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-left: 4px solid var(--neon-cyan);
+            display: flex; 
+            flex-direction: column;
+            justify-content: space-between; 
+            transition: all 0.3s ease; 
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-item:hover { 
+            transform: translateY(-5px); 
+            border-left: 4px solid var(--neon-magenta);
+            box-shadow: 0 5px 20px rgba(255, 0, 255, 0.2), inset 0 0 15px rgba(0, 243, 255, 0.1);
+        }
+
+        .course-title { margin: 0 0 20px 0; font-size: 1.1rem; color: #fff; line-height: 1.5; font-weight: 400; }
+
         .btn { 
-            display: inline-block; 
-            padding: 10px 15px; 
-            background: #28a745; 
-            color: white; 
-            text-decoration: none; 
-            border-radius: 4px; 
-            font-weight: bold;
+            display: inline-block; padding: 10px 20px; background: transparent; 
+            color: var(--neon-cyan); border: 1px solid var(--neon-cyan);
+            text-decoration: none; border-radius: 4px; font-family: 'Share Tech Mono', monospace;
+            font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+            text-align: center; transition: all 0.3s ease; 
         }
-        .btn:hover { background: #218838; }
+
+        .btn:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 15px var(--neon-cyan); }
+        
+        .decoration-dot {
+            position: absolute; top: 10px; right: 10px; width: 8px; height: 8px;
+            background-color: var(--neon-magenta); border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-magenta); animation: blink 2s infinite;
+        }
+
+        /* กล่องแสดงข้อความเมื่อค้นหาไม่พบ */
+        .error-msg {
+            grid-column: 1 / -1;
+            text-align: center;
+            color: var(--neon-red);
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 1.2rem;
+            padding: 20px;
+            border: 1px dashed var(--neon-red);
+            background: rgba(255, 7, 58, 0.1);
+            border-radius: 8px;
+        }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>เลือกคอร์สเรียนที่คุณสนใจ</h1>
-        
-        <!-- โค้ดสำหรับแสดงคอร์สเรียนที่ 1 -->
-        <div class="course-card">
-            <h2 class="course-title">พื้นฐานการเขียนเว็บ (HTML/CSS)</h2>
-            <p>เรียนรู้วิธีการสร้างเว็บไซต์ตั้งแต่เริ่มต้น เหมาะสำหรับผู้ที่ไม่มีประสบการณ์เขียนโค้ดมาก่อน</p>
-            <a href="#" class="btn">เริ่มเรียนเลย</a>
+        <!-- ส่วนหัว (Header Dashboard) -->
+        <div class="header-panel">
+            <h1>[ ACADEMY_DB.NODE ]</h1>
+            <div class="subtitle">SYSTEM.DATA.COURSES_INITIALIZED //_</div>
         </div>
 
-        <!-- โค้ดสำหรับแสดงคอร์สเรียนที่ 2 -->
-        <div class="course-card">
-            <h2 class="course-title">การเขียนโปรแกรมด้วย JavaScript</h2>
-            <p>ต่อยอดเว็บไซต์ของคุณให้ทำงานโต้ตอบกับผู้ใช้งานได้แบบไดนามิก</p>
-            <a href="#" class="btn">เริ่มเรียนเลย</a>
+        <!-- ส่วนที่เพิ่มเข้ามาใหม่: ช่องค้นหาข้อมูล -->
+        <div class="search-container">
+            <input type="text" id="searchInput" class="search-input" placeholder="> INPUT_SEARCH_QUERY...">
+        </div>
+        
+        <!-- จุดที่เราจะให้ JavaScript นำข้อมูลมาใส่ -->
+        <div id="course-container" class="course-list">
+            <!-- โค้ด HTML จะถูกสร้างที่นี่อัตโนมัติ -->
         </div>
     </div>
+
+    <!-- ส่วนของ JavaScript -->
+    <script>
+        // 1. Array เก็บรายชื่อคอร์สทั้งหมด 
+        const courses = [
+            "การอ่านค่า-วัดค่าและการวัดดี/เสียอุปกรณ์อิเล็กทรอนิกส์",
+            "การออกแบบและสร้างแผ่น PCB.",
+            "การสร้างเครื่องขยายเสียง",
+            "ไมโครคอนโทรลเลอร์ Arduino",
+            "โปรเจคสร้างตู้จำหน่ายสินค้าอัตโนมัติ",
+            "โปรเจคสร้างระบบ IoT",
+            "โปรเจคสร้างระบบตรวจจับผู้บุกรุกแล้วส่งภาพทาง LineOA หรือเทเลแกรม",
+            "โปรเจคสร้างเว็บแอปด้วย Ai"
+        ];
+
+        // 2. อ้างอิงไปยัง Element ที่ใช้งานบ่อยๆ
+        const container = document.getElementById('course-container');
+        const searchInput = document.getElementById('searchInput');
+
+        // 3. ฟังก์ชันสำหรับสร้างและแสดง HTML ของคอร์สเรียน (สามารถนำไปใช้ซ้ำได้)
+        function renderCourses(courseList) {
+            let htmlContent = '';
+
+            // ตรวจสอบว่ามีข้อมูลคอร์สให้แสดงหรือไม่
+            if (courseList.length === 0) {
+                // หากไม่มีข้อมูล (ค้นหาไม่เจอ) ให้แสดงข้อความแจ้งเตือน
+                container.innerHTML = '<div class="error-msg">SYSTEM ERROR: 404 DATA_NOT_FOUND //_</div>';
+                return; // หยุดการทำงานของฟังก์ชันนี้
+            }
+
+            // ถ้ามีข้อมูล ก็วนลูปสร้าง HTML ตามปกติ
+            courseList.forEach((courseName, index) => {
+                let courseNumber = String(index + 1).padStart(2, '0'); 
+                
+                htmlContent += `
+                    <div class="course-item">
+                        <div class="decoration-dot"></div>
+                        <h2 class="course-title">
+                            <span style="color: #ff00ff; font-family: 'Share Tech Mono'; margin-right: 10px;">>_ ${courseNumber}</span><br>
+                            ${courseName}
+                        </h2>
+                        <a href="#" class="btn">Access_Data</a>
+                    </div>
+                `;
+            });
+
+            // นำ HTML ไปใส่ในหน้าเว็บ
+            container.innerHTML = htmlContent;
+        }
+
+        // 4. สั่งให้ทำงานครั้งแรกเมื่อเปิดหน้าเว็บ (แสดงคอร์สทั้งหมด)
+        renderCourses(courses);
+
+        // 5. ระบบค้นหา: จับตาดูการพิมพ์ในช่องค้นหา
+        searchInput.addEventListener('input', function(event) {
+            // ดึงข้อความที่ผู้ใช้พิมพ์ และแปลงเป็นตัวพิมพ์เล็กทั้งหมดเพื่อให้อ่านง่าย
+            const keyword = event.target.value.toLowerCase();
+
+            // กรองข้อมูล: เก็บเฉพาะคอร์สที่มีคำค้นหาแฝงอยู่ (.includes)
+            const filteredCourses = courses.filter(function(courseName) {
+                return courseName.toLowerCase().includes(keyword);
+            });
+
+            // ส่งข้อมูลที่กรองแล้ว กลับไปให้ฟังก์ชันวาดหน้าจอใหม่อีกครั้ง
+            renderCourses(filteredCourses);
+        });
+    </script>
 </body>
 </html>
